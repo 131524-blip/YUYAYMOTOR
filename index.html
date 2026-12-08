@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080F1E">
+
+    <meta name="description" content="YUYAYMOTOR: gestión inteligente de documentos y mantenimiento vehicular.">
+
+    <title>YUYAYMOTOR | Tu vehículo siempre en control</title>
+
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- =========================================
+         1. PANTALLA DE ACCESO
+    ========================================== -->
+
+    <section id="authView" class="auth-screen">
+
+        <div class="auth-card">
+
+            <!-- LOGOTIPO -->
+
+            <div class="brand brand-auth">
+
+                <svg class="brand-mark"
+                     viewBox="0 0 180 48"
+                     aria-hidden="true">
+
+                    <path
+                        d="M8 28 35 9 59 22 83 5 108 22 132 10 169 28"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+
+                    <path
+                        d="M19 34h143"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        opacity=".5"/>
+
+                </svg>
+
+                <div class="brand-name">
+                    YUYAY<span>MOTOR</span>
+                </div>
+
+                <p>Tu vehículo siempre en control</p>
+
+            </div>
+
+
+            <!-- PESTAÑAS DE ACCESO -->
+
+            <div class="auth-tabs">
+
+                <button class="tab active"
+                        type="button"
+                        data-auth="login">
+
+                    Ingresar
+
+                </button>
+
+                <button class="tab"
+                        type="button"
+                        data-auth="register">
+
+                    Crear cuenta
+
+                </button>
+
+            </div>
+
+
+            <!-- FORMULARIO DE INGRESO -->
+
+            <form id="loginForm" class="auth-form">
+
+                <label>
+
+                    Correo electrónico
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        placeholder="tucorreo@ejemplo.com"
+                        required
+                        autocomplete="email">
+
+                </label>
+
+
+                <label>
+
+                    Contraseña
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        placeholder="Tu contraseña"
+                        required
+                        autocomplete="current-password">
+
+                </label>
+
+
+                <button class="btn primary full" type="submit">
+
+                    Ingresar a mi cuenta
+
+                    <span>→</span>
+
+                </button>
+
+                <p class="form-note">
+                    Accede a tu centro de control vehicular.
+                </p>
+
+            </form>
+
+
+            <!-- FORMULARIO DE REGISTRO -->
+
+            <form id="registerForm"
+                  class="auth-form hidden">
+
+                <label>
+
+                    Nombre completo
+
+                    <input
+                        id="registerName"
+                        type="text"
+                        placeholder="Tu nombre completo"
+                        required
+                        autocomplete="name">
+
+                </label>
+
+
+                <label>
+
+                    Correo electrónico
+
+                    <input
+                        id="registerEmail"
+                        type="email"
+                        placeholder="tucorreo@ejemplo.com"
+                        required
+                        autocomplete="email">
+
+                </label>
+
+
+                <label>
+
+                    Crear contraseña
+
+                    <input
+                        id="registerPassword"
+                        type="password"
+                        minlength="6"
+                        placeholder="Mínimo 6 caracteres"
+                        required
+                        autocomplete="new-password">
+
+                </label>
+
+
+                <button class="btn primary full" type="submit">
+
+                    Crear mi cuenta
+
+                    <span>→</span>
+
+                </button>
+
+                <p class="form-note">
+                    Crea tu cuenta para comenzar a gestionar tus vehículos.
+                </p>
+
+            </form>
+
+
+            <div class="auth-foot">
+
+                <span class="live-dot"></span>
+
+                Plataforma de gestión vehicular
+
+            </div>
+
+        </div>
+
+
+        <!-- PANEL VISUAL DE BIENVENIDA -->
+
+        <div class="auth-side">
+
+            <div class="side-glow"></div>
+
+            <span class="eyebrow">
+                MÁS CONTROL. MAYOR VALOR.
+            </span>
+
+            <h1>
+                Todo lo importante<br>
+                de tu vehículo,<br>
+                <em>en un solo lugar.</em>
+            </h1>
+
+            <p>
+                Documentos, mantenimientos, repuestos
+                y alertas inteligentes.
+            </p>
+
+            <div class="side-pills">
+
+                <span>SOAT</span>
+
+                <span>REV. TÉCNICA</span>
+
+                <span>MANTENIMIENTO</span>
+
+                <span>HISTORIAL</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         2. APLICACIÓN PRINCIPAL
+    ========================================== -->
+
+    <section id="mainView" class="main-view hidden">
+
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar">
+
+
+            <!-- IDENTIDAD -->
+
+            <div class="brand brand-side">
+
+                <svg class="brand-mark"
+                     viewBox="0 0 180 48"
+                     aria-hidden="true">
+
+                    <path
+                        d="M8 28 35 9 59 22 83 5 108 22 132 10 169 28"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+
+                </svg>
+
+                <div class="brand-name">
+                    YUYAY<span>MOTOR</span>
+                </div>
+
+                <small>
+                    Tu vehículo siempre en control
+                </small>
+
+            </div>
+
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="nav-menu">
+
+                <button class="nav-link active"
+                        data-page="dashboard">
+
+                    <b>⌂</b>
+
+                    <span>Panel principal</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                        data-page="vehicles">
+
+                    <b>▣</b>
+
+                    <span>Mis vehículos</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                        data-page="documents">
+
+                    <b>▤</b>
+
+                    <span>Documentos</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                        data-page="maintenance">
+
+                    <b>⚙</b>
+
+                    <span>Mantenimientos</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                        data-page="parts">
+
+                    <b>◇</b>
+
+                    <span>Repuestos</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                        data-page="tax">
+
+                    <b>▧</b>
+
+                    <span>Impuesto vehicular</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                        data-page="history">
+
+                    <b>◷</b>
+
+                    <span>Historial completo</span>
+
+                </button>
+
+
+                <button class="nav-link"
+                        data-page="passport">
+
+                    <b>▦</b>
+
+                    <span>Pasaporte digital</span>
+
+                </button>
+
+            </nav>
+
+
+
+            <!-- PARTE INFERIOR DEL MENÚ -->
+
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+
+                    <span>✦</span>
+
+                    <strong>
+                        Tu vehículo, bajo control
+                    </strong>
+
+                    <small>
+                        Organiza tus documentos y anticipa
+                        tus próximos mantenimientos.
+                    </small>
+
+                </div>
+
+
+                <button id="logoutBtn" class="logout">
+
+                    ↪ Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================
+             3. ÁREA DE TRABAJO
+        ====================================== -->
+
+        <main class="workspace">
+
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+
+                <button id="mobileMenu"
+                        class="mobile-menu"
+                        type="button"
+                        aria-label="Abrir menú">
+
+                    ☰
+
+                </button>
+
+
+                <div>
+
+                    <span class="eyebrow">
+
+                        YUYAYMOTOR /
+
+                        <span id="crumb">
+                            PANEL PRINCIPAL
+                        </span>
+
+                    </span>
+
+
+                    <h2 id="pageTitle">
+                        ¡Hola, conductor!
+                    </h2>
+
+                </div>
+
+
+
+                <!-- ACCIONES SUPERIORES -->
+
+                <div class="top-actions">
+
+
+                    <button class="icon-btn"
+                            id="alertsBtn"
+                            type="button"
+                            title="Ver alertas"
+                            aria-label="Ver alertas">
+
+                        ♧
+
+                        <i id="alertCount">0</i>
+
+                    </button>
+
+
+
+                    <!-- PERFIL DEL USUARIO -->
+
+                    <div class="user-chip">
+
+                        <div class="avatar"
+                             id="userAvatar">
+
+                            U
+
+                        </div>
+
+                        <div>
+
+                            <strong id="userName">
+                                Usuario
+                            </strong>
+
+                            <small>
+                                Mi cuenta
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- CONTENIDO DINÁMICO -->
+
+            <div id="pageContent"
+                 class="page-content">
+
+                <!--
+                    JavaScript genera aquí:
+
+                    - Panel principal
+                    - Vehículos
+                    - Documentos
+                    - Mantenimientos
+                    - Repuestos
+                    - Impuesto vehicular
+                    - Historial
+                    - Pasaporte digital
+                -->
+
+            </div>
+
+
+
+            <!-- PIE DE PÁGINA -->
+
+            <footer>
+
+                © 2026 YUYAYMOTOR
+
+                · Gestión inteligente de vehículos
+
+            </footer>
+
+
+        </main>
+
+    </section>
+
+
+
+    <!-- =========================================
+         4. NOTIFICACIONES
+    ========================================== -->
+
+    <div id="toast"
+         class="toast"
+         role="status"
+         aria-live="polite">
+
+    </div>
+
+
+
+    <!-- =========================================
+         5. CARGA DE FOTOGRAFÍAS Y CÁMARA
+    ========================================== -->
+
+    <input
+        id="cameraInput"
+        type="file"
+        accept="image/*"
+        capture="environment"
+        hidden>
+
+
+    <input
+        id="fileInput"
+        type="file"
+        accept="image/*"
+        capture="environment"
+        hidden>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
